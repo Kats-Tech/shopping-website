@@ -3,9 +3,11 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "GET, OPTIONS",
 };
 
 serve(async (req) => {
+  // Handle CORS
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
@@ -17,7 +19,10 @@ serve(async (req) => {
     if (!pincode) {
       return new Response(
         JSON.stringify({ error: "Pincode is required" }),
-        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        }
       );
     }
 
@@ -25,7 +30,10 @@ serve(async (req) => {
     if (!apiKey) {
       return new Response(
         JSON.stringify({ error: "DELHIVERY_API_KEY not set" }),
-        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        {
+          status: 500,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        }
       );
     }
 
@@ -41,14 +49,19 @@ serve(async (req) => {
 
     const data = await response.json();
 
-    const postal =
-      data?.delivery_codes?.[0]?.postal_code;
+    const postal = data?.delivery_codes?.[0]?.postal_code;
 
-    // 🚨 THIS IS THE IMPORTANT PART
+    // If pincode not serviceable
     if (!postal) {
       return new Response(
-        JSON.stringify({ available: false }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        JSON.stringify({
+          available: false,
+          cod: false,
+          pincode,
+        }),
+        {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        }
       );
     }
 
@@ -56,17 +69,22 @@ serve(async (req) => {
       available: postal.pre_paid === "Y",
       cod: postal.cod === "Y",
       pincode: postal.pin,
-      estimated_days: postal.expected_delivery_days || 3,
+      estimated_days: postal.expected_delivery_days ?? 3,
     };
 
     return new Response(
       JSON.stringify(result),
-      { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      }
     );
   } catch (err) {
     return new Response(
       JSON.stringify({ error: err.message }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      }
     );
   }
 });
