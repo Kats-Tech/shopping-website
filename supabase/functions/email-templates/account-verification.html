@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify Your Account – TDA Collections</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f5f5f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      color: #111111;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .header {
+      background-color: #000000;
+      color: #ffffff;
+      text-align: center;
+      padding: 48px 32px;
+    }
+
+    .brand {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .tagline {
+      font-size: 14px;
+      opacity: 0.85;
+      letter-spacing: 0.5px;
+    }
+
+    .content {
+      padding: 48px 32px;
+      text-align: center;
+    }
+
+    .emoji {
+      font-size: 56px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 16px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #444444;
+      margin-bottom: 24px;
+    }
+
+    .cta {
+      display: inline-block;
+      background-color: #000000;
+      color: #ffffff;
+      padding: 16px 32px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      margin: 24px 0;
+    }
+
+    .cta:hover {
+      opacity: 0.9;
+    }
+
+    .alt {
+      background-color: #f7f7f7;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 32px;
+      text-align: left;
+    }
+
+    .alt p {
+      font-size: 13px;
+      margin-bottom: 8px;
+      color: #666666;
+    }
+
+    .link {
+      font-family: monospace;
+      font-size: 12px;
+      background-color: #ffffff;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #dddddd;
+      word-break: break-all;
+      color: #000000;
+    }
+
+    .features {
+      text-align: left;
+      margin-top: 32px;
+      display: inline-block;
+    }
+
+    .features div {
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #222222;
+    }
+
+    .footer {
+      background-color: #111111;
+      color: #aaaaaa;
+      padding: 32px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .footer a {
+      color: #ffffff;
+      text-decoration: none;
+      margin: 0 12px;
+    }
+
+    .footer p {
+      margin: 8px 0;
+      color: #888888;
+    }
+
+    @media (max-width: 600px) {
+      .content {
+        padding: 32px 20px;
+      }
+
+      .header {
+        padding: 36px 20px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="brand">TDA Collections</div>
+      <div class="tagline">Streetwear • Drops • Culture</div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+      <div class="emoji">🖤</div>
+
+      <h1>Verify your email</h1>
+
+      <p>
+        You’re almost in.  
+        Confirm your email to unlock access to <strong>TDA Collections</strong> —  
+        limited drops, exclusive pieces, and street culture essentials.
+      </p>
+
+      <a href="{{ .ConfirmationURL }}" class="cta">
+        Verify Email
+      </a>
+
+      <div class="alt">
+        <p>Can’t click the button? Paste this link into your browser:</p>
+        <div class="link">{{ .ConfirmationURL }}</div>
+      </div>
+
+      <div class="features">
+        <div>✔️ Access limited-edition drops</div>
+        <div>✔️ Early notifications for new collections</div>
+        <div>✔️ Save your favourites & orders</div>
+        <div>✔️ Be part of the TDA street community</div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <p><strong>TDA Collections</strong></p>
+
+      <p>
+        <a href="{{ .SiteURL }}">Website</a> •
+        <a href="{{ .SiteURL }}/products">Shop</a> •
+        <a href="{{ .SiteURL }}/contact">Support</a>
+      </p>
+
+      <p>
+        This email was sent to {{ .Email }} <br />
+        If you didn’t sign up, you can safely ignore this email.
+      </p>
+
+      <p>
+        © 2026 TDA Collections. All rights reserved.
+      </p>
+    </div>
+
+  </div>
+</body>
+
+</html>

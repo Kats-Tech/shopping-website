@@ -1,0 +1,189 @@
+/* --------------------------------------------- */
+/*  FONTS (GEN-Z FASHION) */
+/* --------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+
+/* Tailwind */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --------------------------------------------- */
+/*  GLOBAL UTILITIES */
+/* --------------------------------------------- */
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Smooth marquee (fashion promo banners) */
+.animate-marquee {
+  display: inline-block;
+  animation: marquee 45s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(100%) }
+  100% { transform: translateX(-100%) }
+}
+
+/* --------------------------------------------- */
+/* RESPONSIVE HEADER FIXES */
+/* --------------------------------------------- */
+@media (max-width: 640px) {
+  .mobile-header-spacing {
+    height: 5.5rem;
+  }
+}
+
+/* --------------------------------------------- */
+/*  THEME VARIABLES (GEN-Z STREETWEAR) */
+/* --------------------------------------------- */
+@layer base {
+  :root {
+    /* Base */
+    --background: 0 0% 100%;        /* White */
+    --foreground: 0 0% 5%;          /* Near black */
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 5%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 5%;
+
+    /* Primary — Black */
+    --primary: 0 0% 5%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 0 0% 12%;
+
+    /* Secondary — Off White */
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 10%;
+
+    /* Accent — Gen-Z Neon Pink */
+    --accent: 346 100% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Muted */
+    --muted: 0 0% 92%;
+    --muted-foreground: 0 0% 40%;
+
+    /* Success */
+    --success: 145 63% 42%;
+    --success-foreground: 0 0% 100%;
+
+    /* Error */
+    --destructive: 0 85% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Inputs + Borders */
+    --border: 0 0% 88%;
+    --input: 0 0% 100%;
+    --ring: 346 100% 58%;
+
+    /* Admin */
+    --admin-primary: 0 0% 5%;
+    --admin-secondary: 0 0% 96%;
+    --admin-accent: 346 100% 58%;
+    --admin-background: 0 0% 100%;
+    --admin-card: 0 0% 100%;
+
+    /* Shadows (sharper, modern) */
+    --shadow-soft: 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-medium: 0 4px 10px rgba(0,0,0,0.08);
+    --shadow-large: 0 20px 25px rgba(0,0,0,0.12);
+
+    /* Radius */
+    --radius: 0.5rem;
+  }
+
+  /* Dark Mode — Street */
+  .dark {
+    --background: 0 0% 6%;
+    --foreground: 0 0% 96%;
+
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 96%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 96%;
+
+    --primary: 0 0% 96%;
+    --primary-foreground: 0 0% 6%;
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 96%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 346 100% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 346 100% 58%;
+  }
+}
+
+/* --------------------------------------------- */
+/* BASE TYPOGRAPHY */
+/* --------------------------------------------- */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  /* Headings / Brand */
+  .brand-font {
+    font-family: 'Anton', sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  /* Body text */
+  .body-font {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+  }
+
+  /* Logo punch */
+  .logo-glow {
+    text-shadow: 0 0 12px rgba(255,0,102,0.5);
+  }
+}
+
+/* --------------------------------------------- */
+/* STRUCTURE FIXES */
+/* --------------------------------------------- */
+
+main > * {
+  display: block;
+}
+
+section {
+  margin: 0;
+}
+
+section + section {
+  margin-top: -1px !important;
+}
